@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para meu amor</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background-color: #fce4ec;
+            color: #4a4a4a;
+            text-align: center;
+            flex-direction: column;
+        }
+        .container {
+            padding: 30px;
+            background-color: #fff;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            font-size: 2em;
+            color: #d81b60;
+        }
+        .botao-coracao {
+            font-size: 60px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s ease-in-out;
+            animation: pulsar 1.5s infinite;
+        }
+        .botao-coracao:hover {
+            transform: scale(1.2);
+        }
+        @keyframes pulsar {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        .escondido {
+            display: none;
+        }
+        #foto-surpresa img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin-top: 25px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        p {
+            font-size: 1.2em;
+            color: #333;
+            margin-top: 15px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Clique no coração!</h1>
+        <button id="botao-revelar" class="botao-coracao">❤️</button>
+        <div id="foto-surpresa" class="escondido">
+            <img src="IMG_3367.jpeg" alt="Minha esposa, meu amor">
+            <p> Uma mensagem especial para você! Você é a luz da minha vida. </p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const botao = document.getElementById('botao-revelar');
+            const foto = document.getElementById('foto-surpresa');
+
+            botao.addEventListener('click', function() {
+                foto.classList.remove('escondido');
+                botao.style.display = 'none';
+            });
+        });
+    </script>
+</body>
+</html>
